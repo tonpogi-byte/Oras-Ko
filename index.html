@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16233B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Oras Ko">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Oras Ko","short_name":"Oras Ko","display":"standalone","background_color":"%23F7F5EF","theme_color":"%2316233B","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%2316233B%27/%3E%3Ctext x=%2750%27 y=%2764%27 font-size=%2744%27 text-anchor=%27middle%27 fill=%27%23C9A24B%27 font-family=%27Georgia%27%3EOK%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
+<title>Oras Ko 2.0</title>
+<style>
+  :root{
+    --navy:#16233B;
+    --navy-2:#1F3358;
+    --navy-3:#0F1A2E;
+    --gold:#C9A24B;
+    --gold-light:#E9D9AE;
+    --gold-soft:#F6EFDD;
+    --cream:#F7F5EF;
+    --paper:#FFFFFF;
+    --ink:#1B1E24;
+    --ink-soft:#5B6270;
+    --line:#E6E2D8;
+    --green:#5DA88A;
+    --fitness:#5DA88A;
+    --business:#8C7FD1;
+    --learning:#4E8FC7;
+    --faith:#C4638A;
+    --family:#DE9A3C;
+    --errands:#7FA85D;
+    --work:#C4593A;
+    --rest:#A8A497;
+    --leisure:#4AA6B0;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(22,35,59,0.05), 0 4px 14px rgba(22,35,59,0.05);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 0 96px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-3) 100%);
+    color:var(--cream);
+    padding:26px 20px 20px;
+    position:relative;
+    overflow:hidden;
+    transition:background .6s ease;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-50px;top:-50px;
+    width:180px;height:180px;
+    border-radius:50%;
+    background:var(--navy-2);
+    opacity:.8;
+  }
+  body.sabbath .hero{background:linear-gradient(160deg,#233650 0%,#182741 100%);}
+  .hero-inner{position:relative;z-index:1;}
+  .brand-row{display:flex;justify-content:space-between;align-items:baseline;}
+  .brand{
+    font-size:12.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    margin:0 0 4px;
+    font-weight:600;
+  }
+  .streak{
+    font-size:11.5px;
+    color:var(--gold-light);
+    background:rgba(201,162,75,0.14);
+    border:1px solid rgba(201,162,75,0.35);
+    border-radius:20px;
+    padding:3px 10px;
+    white-space:nowrap;
+  }
+  .greeting{
+    font-family:var(--serif);
+    font-size:23px;
+    font-weight:600;
+    margin:8px 0 2px;
+    letter-spacing:.01em;
+  }
+  .greeting span{color:var(--gold);}
+  .datestamp{font-size:13px;color:rgba(247,245,239,0.66);margin:0 0 12px;}
+  .verse{
+    font-family:var(--serif);
+    font-size:14px;
+    line-height:1.55;
+    color:rgba(247,245,239,0.85);
+    margin:0 0 4px;
+    font-style:italic;
+  }
+  .verse-ref{font-size:11.5px;color:var(--gold-light);letter-spacing:.06em;margin:0 0 14px;font-style:normal;}
+
+  /* Five stones — signature progress */
+  .stones{display:flex;align-items:center;gap:8px;margin-top:6px;}
+  .stone{
+    flex:1;height:9px;border-radius:5px;
+    background:rgba(255,255,255,0.13);
+    position:relative;overflow:hidden;
+  }
+  .stone::after{
+    content:"";position:absolute;inset:0;border-radius:5px;
+    background:linear-gradient(90deg,var(--gold),#DDB964);
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .4s cubic-bezier(.22,1,.36,1);
+  }
+  .stone.lit::after{transform:scaleX(1);}
+  .stones-label{font-size:12.5px;color:var(--gold-light);white-space:nowrap;font-weight:600;}
+  .progress-sub{font-size:11.5px;color:rgba(247,245,239,0.55);margin:8px 0 0;}
+
+  /* ---------- Cards & sections ---------- */
+  .view{display:none;animation:fadein .25s ease;}
+  .view.active{display:block;}
+  @keyframes fadein{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    margin:14px 20px 0;
+    padding:16px;
+  }
+  .card.navy{background:var(--navy);border-color:var(--navy);color:var(--cream);}
+  .card.soft{background:#EFEDE4;box-shadow:none;}
+  .card-title{
+    font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+    font-weight:700;color:var(--navy);margin:0 0 4px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .card.navy .card-title{color:var(--gold-light);}
+  .card-sub{font-size:12.5px;color:var(--ink-soft);margin:0 0 12px;line-height:1.5;}
+  .card.navy .card-sub{color:rgba(247,245,239,0.72);}
+
+  .section-head{padding:22px 20px 0;}
+  .section-title{
+    font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+    font-weight:700;color:var(--navy);margin:0;
+  }
+  .section-sub{font-size:12.5px;color:var(--ink-soft);margin:4px 0 0;line-height:1.5;}
+  .list{padding:12px 20px 0;display:flex;flex-direction:column;gap:8px;}
+
+  /* ---------- Check items (preserved) ---------- */
+  .item{
+    display:flex;align-items:flex-start;gap:12px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    cursor:pointer;
+    transition:background .15s ease, opacity .2s ease, border-color .15s ease;
+    box-shadow:var(--shadow);
+  }
+  .item:active{transform:scale(.995);}
+  .item.done{background:#FBF8F1;box-shadow:none;}
+  .item.done .item-title{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--gold);}
+  .item.five{border-color:#DCCB9C;background:#FFFDF7;}
+  .item.five.done{background:var(--gold-soft);border-color:var(--gold);}
+  .item.anchor{padding:10px 14px;}
+  .item.anchor .item-title{font-size:13.5px;}
+  .item.released{opacity:.45;}
+  .check{
+    width:22px;height:22px;border-radius:50%;
+    border:2px solid var(--line);flex-shrink:0;margin-top:1px;
+    display:flex;align-items:center;justify-content:center;background:#fff;
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .item.done .check{background:var(--gold);border-color:var(--gold);}
+  .check svg{width:12px;height:12px;display:none;}
+  .item.done .check svg{display:block;}
+  .item-body{flex:1;min-width:0;}
+  .item-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+  .item-time{font-size:12px;color:var(--ink-soft);font-weight:600;}
+  .item-title{font-size:14.5px;margin-top:2px;line-height:1.35;}
+  .pill{
+    font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-soft);background:var(--cream);
+    border:1px solid var(--line);border-radius:20px;padding:2px 8px;
+  }
+
+  /* ---------- Tabs (week days) ---------- */
+  .tabs{display:flex;gap:6px;padding:14px 20px 0;overflow-x:auto;}
+  .tab{
+    flex:1;text-align:center;padding:9px 4px;border-radius:10px;
+    font-size:13px;font-weight:600;background:var(--paper);
+    border:1px solid var(--line);color:var(--ink-soft);
+    cursor:pointer;white-space:nowrap;
+  }
+  .tab.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .tab.is-today:not(.active){border-color:var(--gold);color:var(--navy);}
+  .daynote{padding:14px 20px 0;font-size:13px;color:var(--ink-soft);line-height:1.5;}
+
+  /* ---------- Inputs ---------- */
+  input[type=text],input[type=number],textarea,select{
+    width:100%;
+    font-family:var(--sans);
+    font-size:14px;
+    color:var(--ink);
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 12px;
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,0.15);}
+  textarea{resize:vertical;min-height:64px;line-height:1.5;}
+  label.fld{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:12px 0 5px;}
+  .fld:first-of-type{margin-top:0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+
+  .win-row{display:flex;align-items:center;gap:10px;margin-top:8px;}
+  .win-row:first-of-type{margin-top:0;}
+  .win-num{
+    font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);
+    width:18px;text-align:center;flex-shrink:0;
+  }
+  .win-row input{flex:1;}
+  .win-check{
+    width:26px;height:26px;border-radius:50%;flex-shrink:0;
+    border:2px solid var(--line);background:#fff;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0;
+  }
+  .win-check svg{width:13px;height:13px;display:none;}
+  .win-check.done{background:var(--gold);border-color:var(--gold);}
+  .win-check.done svg{display:block;}
+  .win-row.done input{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--gold);}
+
+  /* identity */
+  .identity-line{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 0;font-size:14px;color:var(--ink-soft);
+    border-bottom:1px solid #F0EDE3;
+  }
+  .identity-line:last-child{border-bottom:none;}
+  .identity-line .id-check{color:var(--gold);font-weight:700;}
+  .identity-line.today-id{
+    color:var(--navy);font-weight:600;font-size:15px;
+    font-family:var(--serif);
+  }
+
+  /* chips (preserved) */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:20px;
+    border:1px solid rgba(255,255,255,0.25);color:var(--cream);
+    background:rgba(255,255,255,0.06);cursor:pointer;
+    display:flex;align-items:center;gap:6px;
+  }
+  .chip .dot{width:6px;height:6px;}
+  .chip.selected{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+  .chip.lightmode{border-color:var(--line);color:var(--ink-soft);background:var(--cream);}
+  .chip.lightmode.selected{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .chosen-row{
+    margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:rgba(255,255,255,0.08);border-radius:10px;padding:10px 12px;
+  }
+  .chosen-text{font-size:13px;line-height:1.4;}
+  .chosen-text b{color:var(--gold-light);}
+
+  /* buttons */
+  .btn{
+    font-size:12.5px;font-weight:700;border-radius:9px;border:none;
+    padding:9px 14px;cursor:pointer;background:var(--gold);color:var(--navy);
+    white-space:nowrap;transition:opacity .15s ease;
+  }
+  .btn:active{opacity:.8;}
+  .btn.is-done{background:var(--green);color:#fff;}
+  .btn.ghost{background:none;border:1px solid var(--line);color:var(--ink-soft);font-weight:600;}
+  .btn.navy{background:var(--navy);color:#fff;}
+  .btn.small{padding:6px 10px;font-size:11.5px;}
+
+  /* steppers */
+  .counter-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .counter{
+    background:var(--cream);border:1px solid var(--line);border-radius:12px;
+    padding:10px 12px;text-align:center;
+  }
+  .counter-label{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);}
+  .counter-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;}
+  .counter-val{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy);min-width:34px;}
+  .step-btn{
+    width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
+    background:#fff;color:var(--navy);font-size:16px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;line-height:1;padding:0 0 2px;
+  }
+
+  /* progress bars (goals) */
+  .goal-row{margin-top:14px;}
+  .goal-row:first-of-type{margin-top:0;}
+  .goal-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .goal-cat{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:6px;min-width:86px;}
+  .goal-top input{flex:1;padding:7px 10px;font-size:13px;}
+  .goal-bar-row{display:flex;align-items:center;gap:10px;}
+  .goal-track{flex:1;height:8px;border-radius:4px;background:#ECE8DC;overflow:hidden;}
+  .goal-fill{height:100%;border-radius:4px;background:var(--gold);transition:width .3s ease;}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:88px;height:8px;border-radius:4px;
+    background:#ECE8DC;outline:none;padding:0;border:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;
+    background:var(--gold);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:pointer;
+  }
+  .goal-pct{font-size:12px;font-weight:700;color:var(--navy);width:36px;text-align:right;}
+
+  /* add-item lists */
+  .add-row{display:flex;gap:8px;margin-top:10px;}
+  .add-row input{flex:1;}
+  .mini-list{margin:10px 0 0;padding:0;list-style:none;}
+  .mini-list li{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:9px 0;border-bottom:1px solid #F0EDE3;
+    font-size:13.5px;line-height:1.45;
+  }
+  .mini-list li:last-child{border-bottom:none;}
+  .mini-list .li-text{flex:1;}
+  .mini-list .li-x{
+    background:none;border:none;color:var(--ink-soft);cursor:pointer;
+    font-size:15px;padding:0 4px;line-height:1;
+  }
+  .mini-list li.answered .li-text{color:var(--ink-soft);}
+  .mini-list li.answered .li-text::before{content:"✓ ";color:var(--green);font-weight:700;}
+  .tag-btn{
+    font-size:10.5px;font-weight:700;border-radius:14px;padding:3px 9px;cursor:pointer;
+    border:1px solid var(--line);background:var(--cream);color:var(--ink-soft);
+  }
+  .tag-btn.on{background:var(--green);border-color:var(--green);color:#fff;}
+
+  /* collapsible */
+  .collap-head{cursor:pointer;user-select:none;}
+  .collap-head .arrow{transition:transform .2s ease;display:inline-block;color:var(--ink-soft);}
+  .collap.open .arrow{transform:rotate(90deg);}
+  .collap-body{display:none;margin-top:12px;}
+  .collap.open .collap-body{display:block;}
+
+  /* suggestion / encouragement */
+  .suggest{
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .suggest-icon{
+    width:34px;height:34px;border-radius:50%;flex-shrink:0;
+    background:var(--gold-soft);border:1px solid #DCCB9C;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);font-size:15px;
+  }
+  .suggest-kind{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 3px;}
+  .suggest-text{font-size:13.5px;line-height:1.5;margin:0;color:var(--ink);}
+
+  .encourage{
+    font-family:var(--serif);font-style:italic;text-align:center;
+    font-size:14px;color:var(--ink-soft);padding:26px 32px 6px;line-height:1.6;
+  }
+
+  /* sabbath banner */
+  .sabbath-banner{
+    margin:14px 20px 0;border-radius:var(--radius);
+    background:linear-gradient(135deg,#233650,#1B2C47);
+    color:var(--cream);padding:18px;text-align:center;
+  }
+  .sabbath-banner .sb-title{font-family:var(--serif);font-size:17px;margin:0 0 5px;color:var(--gold-light);}
+  .sabbath-banner .sb-sub{font-size:12.5px;color:rgba(247,245,239,0.75);margin:0;line-height:1.55;}
+
+  /* toggle */
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .toggle-text{font-size:13.5px;line-height:1.45;}
+  .toggle-text b{color:var(--navy);}
+  .switch{position:relative;width:46px;height:26px;flex-shrink:0;cursor:pointer;}
+  .switch input{display:none;}
+  .switch .track{
+    position:absolute;inset:0;border-radius:13px;background:#DDD8CB;transition:background .2s ease;
+  }
+  .switch .knob{
+    position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s ease;
+  }
+  .switch input:checked ~ .track{background:var(--green);}
+  .switch input:checked ~ .knob{left:23px;}
+
+  /* stats line */
+  .stat-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .stat-chip{
+    font-size:11.5px;font-weight:600;color:var(--ink-soft);
+    background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:4px 10px;
+  }
+  .stat-chip b{color:var(--navy);}
+
+  /* rate bar */
+  .rate-wrap{margin-top:14px;}
+  .rate-top{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);margin-bottom:6px;}
+  .rate-top b{color:var(--navy);font-size:13px;}
+  .rate-track{height:10px;border-radius:5px;background:#ECE8DC;overflow:hidden;}
+  .rate-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:5px;transition:width .4s ease;}
+
+  /* footer bits */
+  .footer{padding:22px 20px 0;display:flex;justify-content:space-between;align-items:center;}
+  .reset-btn{
+    font-size:13px;color:var(--ink-soft);background:none;
+    border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;
+  }
+  .legend{
+    display:flex;flex-wrap:wrap;gap:10px 14px;padding:20px 20px 0;
+    font-size:11.5px;color:var(--ink-soft);
+  }
+  .legend span{display:flex;align-items:center;gap:5px;}
+  .legend .dot{width:7px;height:7px;}
+  .loading{padding:40px 20px;text-align:center;color:var(--ink-soft);font-size:14px;}
+
+  /* ---------- Bottom nav ---------- */
+  .nav{
+    position:fixed;bottom:0;left:0;right:0;z-index:50;
+    background:rgba(255,255,255,0.96);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+  }
+  .nav-inner{max-width:640px;margin:0 auto;display:flex;}
+  .nav-btn{
+    flex:1;background:none;border:none;cursor:pointer;
+    padding:9px 2px calc(9px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    color:var(--ink-soft);font-family:var(--sans);
+  }
+  .nav-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .nav-btn span{font-size:10px;font-weight:700;letter-spacing:.03em;}
+  .nav-btn.active{color:var(--navy);}
+  .nav-btn.active svg{stroke:var(--gold);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+  @media (min-width:520px){
+    .counter-grid{grid-template-columns:repeat(4,1fr);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <p class="brand">Oras Ko</p>
+        <span class="streak" id="streakBadge" hidden></span>
+      </div>
+      <p class="greeting" id="greeting">Loading&hellip;</p>
+      <p class="datestamp" id="datestamp"></p>
+      <p class="verse" id="verseText"></p>
+      <p class="verse-ref" id="verseRef"></p>
+      <div class="stones" id="stones">
+        <div class="stone"></div><div class="stone"></div><div class="stone"></div><div class="stone"></div><div class="stone"></div>
+        <span class="stones-label" id="stonesLabel">0/5</span>
+      </div>
+      <p class="progress-sub">Only the Faithful Five count. 5/5 = a successful day. Nothing else is graded.</p>
+    </div>
+  </div>
+
+  <!-- ============ VIEWS ============ -->
+  <div class="view" id="view-today"></div>
+  <div class="view" id="view-week"></div>
+  <div class="view" id="view-business"></div>
+  <div class="view" id="view-money"></div>
+  <div class="view" id="view-life"></div>
+
+</div>
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <button class="nav-btn" data-view="today" aria-label="Today">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>
+      <span>Today</span>
+    </button>
+    <button class="nav-btn" data-view="week" aria-label="Week">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 2.8v4M16 2.8v4"/></svg>
+      <span>Week</span>
+    </button>
+    <button class="nav-btn" data-view="business" aria-label="Business">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12.5" rx="2.5"/><path d="M9 7.5V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6v1.9M3.5 12.5h17"/></svg>
+      <span>Business</span>
+    </button>
+    <button class="nav-btn" data-view="money" aria-label="Money">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 16.5V8h3.2a2.6 2.6 0 0 1 0 5.2H8M8 11h8.5"/></svg>
+      <span>Money</span>
+    </button>
+    <button class="nav-btn" data-view="life" aria-label="Life">
+      <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/><path d="M12 7.6V4M10 5.6h4"/></svg>
+      <span>Life</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+/* =====================================================================
+   ORAS KO 2.0 — a personal operating system for faithful living.
+   Evolved from Oras Ko 1.0. All 1.0 storage keys are preserved:
+     five:YYYY-MM-DD, anchors:YYYY-MM-DD, onething:YYYY-MM-DD
+   New keys:
+     day:YYYY-MM-DD, week:YYYY-MM-DD (monday), goals:YYYY-MM,
+     quarter:YYYY-Qn, biz, money, scripture, fiveLog
+   ===================================================================== */
+
+/* ---------------- Constants (1.0 data preserved verbatim) ---------------- */
+const DAY_ORDER = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const DAY_LABEL = {Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
+
+const NOTES = {
+  Mon: "Full free day after a normal night's sleep. Shift starts 9PM. Tonight's downtime: pick one meaningful thing — just one.",
+  Tue: "Post-shift morning. Gentle treadmill, time with God, school run, then protected sleep. No gym today, and no guilt about it.",
+  Wed: "Gym day (7:15–9:15AM after school drop-off). Sleep 10AM–5PM is protected — nothing gets scheduled over it.",
+  Thu: "Post-shift morning, same rhythm as Tuesday. Consistency over intensity.",
+  Fri: "Gym day. Last shift of the week tonight — finish faithfully, then the weekend belongs to rest, family, and church.",
+  Sat: "Recovery + D-Group day (first 3 Saturdays, 8PM). Sleep block extended to ~6.5 hours. Treadmill and errands are optional today.",
+  Sun: "The Lord's Day. Church, family, and real rest. No productivity allowed after 6PM — Sabbath is not laziness, it's trust."
+};
+
+const FIVE = {
+  default: [
+    "I protected my sleep",
+    "I moved my body",
+    "I spent time with God",
+    "I did my work faithfully",
+    "I spent meaningful time with my family"
+  ],
+  Sat: [
+    "I protected my sleep",
+    "I moved my body (even a walk counts)",
+    "I spent time with God",
+    "I closed the work week well",
+    "I spent meaningful time with my family"
+  ],
+  Sun: [
+    "I protected my sleep",
+    "I moved my body (even a walk counts)",
+    "I worshiped and spent time with God",
+    "I truly rested — kept the Sabbath",
+    "I spent meaningful time with my family"
+  ]
+};
+
+const MENU = [
+  {label:"Bible reading", cat:"faith"},
+  {label:"Prayer & journaling", cat:"faith"},
+  {label:"GLC lesson", cat:"learning"},
+  {label:"Business — one small task", cat:"business"},
+  {label:"Learn something", cat:"learning"},
+  {label:"Plan tomorrow (10 min)", cat:"rest"},
+  {label:"Rest & recover", cat:"rest"}
+];
+const MENU_DAYS = ["Mon","Tue","Wed","Thu","Fri"];
+
+const SCHEDULE = {
+  Mon: [
+    ["6:30 AM","Wake up (full night's sleep)","rest"],
+    ["6:45 AM","Get kids ready + school run","family"],
+    ["7:30 AM","Breakfast","rest"],
+    ["8:00 AM","Treadmill — 30 min","fitness"],
+    ["8:30 AM","Time with God — Word & prayer (15 min)","faith"],
+    ["9:00 AM","Free morning — leisure, hobby, or nothing","leisure"],
+    ["11:30 AM","Lunch","rest"],
+    ["12:30 PM","Errands — only if actually needed","errands", true],
+    ["1:30 PM","Nap before shift","rest"],
+    ["5:30 PM","Wake, freshen up","rest"],
+    ["6:00 PM","Family time","family"],
+    ["7:00 PM","Family dinner","family"],
+    ["8:30 PM","Prep for shift","rest"],
+    ["9:00 PM","Shift (downtime → one meaningful thing)","work"]
+  ],
+  Tue: [
+    ["4:00 AM","Shift ends, wind down","work"],
+    ["4:30 AM","Treadmill — 30 min, gentle pace","fitness"],
+    ["5:00 AM","Shower, breakfast","rest"],
+    ["5:30 AM","Time with God — Word & prayer (15 min)","faith"],
+    ["6:00 AM","Kids ready + school run","family"],
+    ["7:30 AM","Decompress — TV, games, nothing heavy","leisure"],
+    ["8:30 AM","Wind down for sleep","rest"],
+    ["10:00 AM","Sleep until ~5PM — protected","rest"],
+    ["5:00 PM","Wake, light meal","rest"],
+    ["5:30 PM","Family/personal time","family"],
+    ["7:00 PM","Family dinner","family"],
+    ["8:30 PM","Prep for shift","rest"],
+    ["9:00 PM","Shift (downtime → one meaningful thing)","work"]
+  ],
+  Wed: [
+    ["4:00 AM","Shift ends, wind down, snack","work"],
+    ["4:30 AM","Easy leisure — decompress","leisure"],
+    ["5:15 AM","Time with God — Word & prayer (15 min)","faith"],
+    ["6:00 AM","Kids ready","family"],
+    ["6:30 AM","School run","family"],
+    ["7:15 AM","Gym — Anytime Fitness","fitness"],
+    ["9:15 AM","Shower, cool down","rest"],
+    ["9:35 AM","Breakfast with family","family"],
+    ["10:00 AM","Sleep until ~5PM — protected","rest"],
+    ["5:00 PM","Wake, light meal","rest"],
+    ["5:30 PM","Family/personal time","family"],
+    ["7:00 PM","Family dinner","family"],
+    ["8:30 PM","Prep for shift","rest"],
+    ["9:00 PM","Shift (downtime → one meaningful thing)","work"]
+  ],
+  Thu: [
+    ["4:00 AM","Shift ends, wind down","work"],
+    ["4:30 AM","Treadmill — 30 min, gentle pace","fitness"],
+    ["5:00 AM","Shower, breakfast","rest"],
+    ["5:30 AM","Time with God — Word & prayer (15 min)","faith"],
+    ["6:00 AM","Kids ready + school run","family"],
+    ["7:30 AM","Decompress — TV, games, nothing heavy","leisure"],
+    ["8:30 AM","Wind down for sleep","rest"],
+    ["10:00 AM","Sleep until ~5PM — protected","rest"],
+    ["5:00 PM","Wake, light meal","rest"],
+    ["5:30 PM","Family/personal time","family"],
+    ["7:00 PM","Family dinner","family"],
+    ["8:30 PM","Prep for shift","rest"],
+    ["9:00 PM","Shift (downtime → one meaningful thing)","work"]
+  ],
+  Fri: [
+    ["4:00 AM","Shift ends, wind down, snack","work"],
+    ["4:30 AM","Easy leisure — decompress","leisure"],
+    ["5:15 AM","Time with God — Word & prayer (15 min)","faith"],
+    ["6:00 AM","Kids ready","family"],
+    ["6:30 AM","School run","family"],
+    ["7:15 AM","Gym — Anytime Fitness","fitness"],
+    ["9:15 AM","Shower, cool down","rest"],
+    ["9:35 AM","Breakfast with family","family"],
+    ["10:00 AM","Sleep until ~5PM — protected","rest"],
+    ["5:00 PM","Wake, light meal","rest"],
+    ["5:30 PM","Family/personal time","family"],
+    ["7:00 PM","Family dinner","family"],
+    ["8:30 PM","Prep for shift","rest"],
+    ["9:00 PM","Shift (downtime → one meaningful thing)","work"]
+  ],
+  Sat: [
+    ["4:00 AM","Shift ends, wind down","work"],
+    ["4:30 AM","Treadmill — 30 min","fitness", true],
+    ["5:00 AM","Shower, light breakfast","rest"],
+    ["5:30 AM","Time with God — Word & prayer (15 min)","faith"],
+    ["6:00 AM","Family time","family"],
+    ["7:30 AM","Light errands — essentials only","errands", true],
+    ["9:00 AM","Sleep until ~3:30PM — protected & extended","rest"],
+    ["3:30 PM","Wake, snack","rest"],
+    ["4:00 PM","Family time","family"],
+    ["6:15 PM","Prep for D-Group","rest"],
+    ["7:00 PM","Family dinner","family"],
+    ["8:00 PM","D-Group session (first 3 Saturdays)","faith"],
+    ["9:30 PM","Wind down","rest"],
+    ["10:30 PM","Sleep — full night, schedule resets","rest"]
+  ],
+  Sun: [
+    ["5:30 AM","Wake up","rest"],
+    ["6:00 AM","Quiet time + prepare for church","faith"],
+    ["7:00 AM","Church (until 10:45)","faith"],
+    ["10:45 AM","Fellowship / face-to-face devotion (last Sun)","faith"],
+    ["12:00 PM","Family lunch","family"],
+    ["1:30 PM","Groceries & chores — keep it light","errands", true],
+    ["3:00 PM","Family free time","family"],
+    ["5:00 PM","Personal time — no productivity allowed","rest"],
+    ["7:00 PM","Family dinner","family"],
+    ["8:00 PM","Wind down","rest"],
+    ["10:00 PM","Sleep — ready for Monday","rest"]
+  ]
+};
+
+/* ---------------- 2.0 content ---------------- */
+const VERSES = [
+  {t:"Be still, and know that I am God.", r:"Psalm 46:10"},
+  {t:"Come to me, all who labor and are heavy laden, and I will give you rest.", r:"Matthew 11:28"},
+  {t:"His mercies never come to an end; they are new every morning.", r:"Lamentations 3:22–23"},
+  {t:"Trust in the Lord with all your heart, and do not lean on your own understanding.", r:"Proverbs 3:5"},
+  {t:"Whatever you do, work heartily, as for the Lord and not for men.", r:"Colossians 3:23"},
+  {t:"He gives to his beloved sleep.", r:"Psalm 127:2"},
+  {t:"Seek first the kingdom of God and his righteousness, and all these things will be added to you.", r:"Matthew 6:33"},
+  {t:"Let us not grow weary of doing good, for in due season we will reap, if we do not give up.", r:"Galatians 6:9"},
+  {t:"Do not be anxious about anything, but in everything by prayer... let your requests be made known to God.", r:"Philippians 4:6"},
+  {t:"Teach us to number our days that we may get a heart of wisdom.", r:"Psalm 90:12"},
+  {t:"Be strong and courageous... for the Lord your God is with you wherever you go.", r:"Joshua 1:9"},
+  {t:"Your labor in the Lord is not in vain.", r:"1 Corinthians 15:58"},
+  {t:"They who wait for the Lord shall renew their strength.", r:"Isaiah 40:31"},
+  {t:"Act justly, love mercy, and walk humbly with your God.", r:"Micah 6:8"}
+];
+
+const IDENTITIES = [
+  "A faithful follower of Christ",
+  "A godly husband and father",
+  "A disciplined steward",
+  "A healthy man",
+  "A business owner who honors God"
+];
+
+const ENCOURAGE = [
+  "Faithfulness is greater than perfection.",
+  "Rest is stewardship.",
+  "Small steps build great lives.",
+  "You don't have to do everything today.",
+  "God is not in a hurry with you.",
+  "Consistency is quiet worship.",
+  "Today's faithfulness is enough for today."
+];
+
+const GROWTH_ACTIONS = [
+  "Create one Facebook post for Reign or Shine Prints.",
+  "Message five former clients — a simple kumusta and offer.",
+  "Update the portfolio with your latest prints.",
+  "Review your pricing — is each tier still profitable?",
+  "Create one new design for the shop.",
+  "Write one SOP so the business can run without you.",
+  "Follow up every open quote — a gentle nudge closes deals.",
+  "Ask one happy client for a testimonial or referral."
+];
+
+const SUGGESTIONS = {
+  remove:   "Look at today's optional anchors. You have permission to drop one — subtraction is a skill.",
+  delegate: "Is there one task tonight someone else could do — or that could simply wait until next week?",
+  improve:  "Pick the weakest of your Faithful Five lately and give it 10 extra intentional minutes today.",
+  celebrate:"Before adding anything new, name what already went right today. Gratitude first, then plans."
+};
+
+const GOAL_CATS = ["Faith","Health","Family","Business","Finances","Work","Learning"];
+const GOAL_COLORS = {Faith:"var(--faith)",Health:"var(--fitness)",Family:"var(--family)",Business:"var(--business)",Finances:"var(--gold)",Work:"var(--work)",Learning:"var(--learning)"};
+
+/* ---------------- Date helpers ---------------- */
+function mondayOf(date){
+  const d = new Date(date);
+  const diff = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - diff);
+  d.setHours(0,0,0,0);
+  return d;
+}
+function dateForDay(dayName){
+  const idx = DAY_ORDER.indexOf(dayName);
+  const mon = mondayOf(new Date());
+  const d = new Date(mon);
+  d.setDate(mon.getDate() + idx);
+  return d;
+}
+function dateKey(d){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function todayDayName(){
+  return DAY_ORDER[(new Date().getDay()+6)%7];
+}
+function fiveFor(day){ return FIVE[day] || FIVE.default; }
+function dayOfYear(d){
+  return Math.floor((d - new Date(d.getFullYear(),0,0)) / 86400000);
+}
+function monthKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
+function quarterOf(d){ return Math.floor(d.getMonth()/3)+1; }
+function quarterKey(d){ return d.getFullYear()+"-Q"+quarterOf(d); }
+function weekKey(){ return dateKey(mondayOf(new Date())); }
+function peso(n){
+  const v = Number(n)||0;
+  return "₱" + v.toLocaleString("en-PH");
+}
+function esc(s){
+  return String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+/* ---------------- Storage (cached, batched) ----------------
+   Inside Claude, window.storage exists. On your phone (hosted or
+   saved file), it doesn't — so we fall back to localStorage.
+   Same keys either way, so data logic is identical. */
+const store = (window.storage && window.storage.get) ? window.storage : {
+  get: async k => {
+    const v = localStorage.getItem("orasko:"+k);
+    return v === null ? null : {key:k, value:v};
+  },
+  set: async (k,v) => { localStorage.setItem("orasko:"+k, v); return {key:k, value:v}; }
+};
+
+let cache = {};
+async function loadJSON(key, fallback){
+  if(key in cache) return cache[key];
+  try{
+    const res = await store.get(key);
+    const val = res && res.value ? JSON.parse(res.value) : fallback;
+    cache[key] = val;
+    return val;
+  }catch(e){
+    cache[key] = fallback;
+    return fallback;
+  }
+}
+async function saveJSON(key, val){
+  cache[key] = val;
+  try{ await store.set(key, JSON.stringify(val)); }
+  catch(e){ console.error("Save failed", e); }
+}
+
+/* Default shapes for 2.0 records */
+function blankDay(){
+  return {
+    wins:[{t:"",d:false},{t:"",d:false},{t:"",d:false}],
+    refl:{well:"",hard:"",thanks:"",improve:""},
+    health:{weight:"",sleep:"",water:"",gym:false,mood:"",energy:""},
+    low:false
+  };
+}
+function blankWeek(){
+  return { mission:"", growthDone:false,
+    review:{wins:"",lessons:"",prayer:"",business:"",finance:"",sleep:"",health:"",family:"",next:""} };
+}
+function blankBiz(){
+  return {leads:0,orders:0,quotes:0,followups:0,revenue:"",goal:"",wins:[],ideas:[]};
+}
+function blankMoney(){
+  return {income:"",bizIncome:"",savings:"",efund:"",house:"",subs:"",spending:"",goal:""};
+}
+function blankScripture(){
+  return {book:"",chapter:"",booksDone:"",memory:"",prayers:[]};
+}
+function blankGoals(){
+  const o = {};
+  GOAL_CATS.forEach(c=> o[c] = {t:"",p:0});
+  return o;
+}
+
+const getDay      = k => loadJSON("day:"+k, blankDay());
+const getWeek     = () => loadJSON("week:"+weekKey(), blankWeek());
+const getBiz      = () => loadJSON("biz", blankBiz());
+const getMoney    = () => loadJSON("money", blankMoney());
+const getScripture= () => loadJSON("scripture", blankScripture());
+const getGoals    = () => loadJSON("goals:"+monthKey(new Date()), blankGoals());
+const getQuarter  = () => loadJSON("quarter:"+quarterKey(new Date()), {focus:""});
+const getFiveLog  = () => loadJSON("fiveLog", {});
+
+function checkSVG(){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+}
+
+/* =====================================================================
+   HERO — greeting, verse of the day, five stones, streak
+   ===================================================================== */
+function greetingFor(hour){
+  if(hour >= 21 || hour < 4)  return "On shift tonight, <span>Ton</span>";
+  if(hour >= 4  && hour < 10) return "Good morning, <span>Ton</span>";
+  if(hour >= 10 && hour < 17) return "Rest well, <span>Ton</span>";
+  return "Good evening, <span>Ton</span>";
+}
+async function updateHero(){
+  const now = new Date();
+  const isSun = todayDayName()==="Sun";
+  document.body.classList.toggle("sabbath", isSun);
+
+  document.getElementById("greeting").innerHTML = isSun
+    ? "The Lord&rsquo;s Day, <span>Ton</span>"
+    : greetingFor(now.getHours());
+  document.getElementById("datestamp").textContent =
+    now.toLocaleDateString("en-PH",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+
+  const v = VERSES[dayOfYear(now) % VERSES.length];
+  document.getElementById("verseText").textContent = "\u201C"+v.t+"\u201D";
+  document.getElementById("verseRef").textContent = "— "+v.r;
+
+  // five stones = today's Faithful Five
+  const tKey = dateKey(now);
+  const st = await loadJSON("five:"+tKey, new Array(5).fill(false));
+  const done = st.filter(Boolean).length;
+  document.querySelectorAll("#stones .stone").forEach((s,i)=> s.classList.toggle("lit", i<done));
+  document.getElementById("stonesLabel").textContent = done+"/5";
+
+  // streak
+  const log = await getFiveLog();
+  let streak = 0;
+  const cursor = new Date(now);
+  if((log[dateKey(cursor)]||0) < 5) cursor.setDate(cursor.getDate()-1); // today still in progress
+  while((log[dateKey(cursor)]||0) >= 5){ streak++; cursor.setDate(cursor.getDate()-1); }
+  const badge = document.getElementById("streakBadge");
+  badge.hidden = streak < 2;
+  badge.textContent = streak+"-day streak of 5/5";
+}
+async function syncFiveLog(dKey, count){
+  const log = await getFiveLog();
+  if(count>0) log[dKey] = count; else delete log[dKey];
+  await saveJSON("fiveLog", log);
+}
+
+/* =====================================================================
+   SHARED PIECES — Faithful Five list, One Meaningful Thing
+   ===================================================================== */
+async function renderFiveInto(el, dayName, after){
+  const dKey = dateKey(dateForDay(dayName));
+  const items = fiveFor(dayName);
+  const st = await loadJSON("five:"+dKey, new Array(5).fill(false));
+  el.innerHTML = "";
+  items.forEach((title,i)=>{
+    const row = document.createElement("div");
+    row.className = "item five"+(st[i]?" done":"");
+    row.innerHTML = '<div class="check">'+checkSVG()+'</div><div class="item-body"><div class="item-title">'+esc(title)+'</div></div>';
+    row.onclick = async ()=>{
+      st[i] = !st[i];
+      await saveJSON("five:"+dKey, st);
+      await syncFiveLog(dKey, st.filter(Boolean).length);
+      updateHero();
+      after ? after() : renderFiveInto(el, dayName, after);
+    };
+    el.appendChild(row);
+  });
+}
+
+async function renderOneThingInto(slot, dayName, rerender){
+  const dKey = dateKey(dateForDay(dayName));
+  slot.innerHTML = "";
+  if(MENU_DAYS.includes(dayName)){
+    const ot = await loadJSON("onething:"+dKey, {choice:null, done:false});
+    const box = document.createElement("div");
+    box.className = "card navy";
+    const chipsHTML = MENU.map((m,i)=>
+      '<div class="chip'+(ot.choice===i?" selected":"")+'" data-i="'+i+'"><span class="dot" style="background:var(--'+m.cat+')"></span>'+m.label+'</div>').join("");
+    let chosenHTML = "";
+    if(ot.choice !== null){
+      chosenHTML = '<div class="chosen-row"><div class="chosen-text">Tonight&rsquo;s one thing: <b>'+MENU[ot.choice].label+'</b></div>'+
+        '<button class="btn'+(ot.done?" is-done":"")+'" id="otDone">'+(ot.done?"Done ✓":"Mark done")+'</button></div>';
+    }
+    box.innerHTML = '<p class="card-title">One Meaningful Thing — Shift Downtime</p>'+
+      '<p class="card-sub">Not a to-do list. Pick <b>one</b> that fits tonight&rsquo;s energy and the season God has you in. Choosing rest is not failure — it&rsquo;s stewardship.</p>'+
+      '<div class="chips">'+chipsHTML+'</div>'+chosenHTML;
+    slot.appendChild(box);
+    box.querySelectorAll(".chip").forEach(chip=>{
+      chip.onclick = async ()=>{
+        const i = parseInt(chip.dataset.i,10);
+        await saveJSON("onething:"+dKey, ot.choice===i ? {choice:null,done:false} : {choice:i,done:false});
+        rerender();
+      };
+    });
+    const b = box.querySelector("#otDone");
+    if(b) b.onclick = async ()=>{ ot.done=!ot.done; await saveJSON("onething:"+dKey, ot); rerender(); };
+  } else {
+    const note = document.createElement("div");
+    note.className = "card soft";
+    note.innerHTML = dayName==="Sun"
+      ? '<p class="card-sub" style="margin:0"><b style="color:var(--navy)">No menu today.</b> Sunday has one assignment: worship, family, and real rest. &ldquo;Come to me, all who are weary&hellip; and I will give you rest.&rdquo; (Matthew 11:28)</p>'
+      : '<p class="card-sub" style="margin:0"><b style="color:var(--navy)">No menu today.</b> Saturday is for recovery, family, and D-Group. If free time appears, spend it freely — it doesn&rsquo;t need to be productive to be well spent.</p>';
+    slot.appendChild(note);
+  }
+}
+
+/* =====================================================================
+   VIEW: TODAY — the dashboard
+   ===================================================================== */
+async function renderToday(){
+  const v = document.getElementById("view-today");
+  const now = new Date();
+  const dayName = todayDayName();
+  const tKey = dateKey(now);
+  const isSun = dayName==="Sun";
+  const [day, week, q] = await Promise.all([getDay(tKey), getWeek(), getQuarter()]);
+
+  v.innerHTML = "";
+
+  // --- Sabbath banner ---
+  if(isSun){
+    const sb = document.createElement("div");
+    sb.className = "sabbath-banner";
+    sb.innerHTML = '<p class="sb-title">Today, faithfulness means resting.</p>'+
+      '<p class="sb-sub">Sabbath mode is on. Worship, family, and rest are the whole assignment — the business and the goals will keep until tomorrow.</p>';
+    v.appendChild(sb);
+  }
+
+  // --- Mission + quarter ---
+  const mc = document.createElement("div");
+  mc.className = "card";
+  mc.innerHTML = '<p class="card-title">This Week&rsquo;s Mission <span class="pill" style="border-color:#DCCB9C;color:var(--gold);background:var(--gold-soft)">Q'+quarterOf(now)+': '+(esc(q.focus)||"set focus in Life")+'</span></p>'+
+    '<input type="text" id="missionInput" placeholder="One mission this week — e.g. Grow the business" value="'+esc(week.mission)+'">';
+  v.appendChild(mc);
+  mc.querySelector("#missionInput").onchange = async e=>{ week.mission=e.target.value; await saveJSON("week:"+weekKey(), week); };
+
+  // --- Top 3 Wins ---
+  const wc = document.createElement("div");
+  wc.className = "card";
+  wc.innerHTML = '<p class="card-title">Top 3 Wins</p>'+
+    '<p class="card-sub">Choose only three outcomes that would make today matter. Everything else is optional.</p>';
+  day.wins.forEach((w,i)=>{
+    const row = document.createElement("div");
+    row.className = "win-row"+(w.d?" done":"");
+    row.innerHTML = '<span class="win-num">'+(i+1)+'</span>'+
+      '<input type="text" placeholder="Win '+(i+1)+'" value="'+esc(w.t)+'">'+
+      '<button class="win-check'+(w.d?" done":"")+'" aria-label="Mark win '+(i+1)+' done">'+checkSVG()+'</button>';
+    row.querySelector("input").onchange = async e=>{ w.t=e.target.value; await saveJSON("day:"+tKey, day); };
+    row.querySelector(".win-check").onclick = async ()=>{
+      if(!w.t) return;
+      w.d=!w.d; await saveJSON("day:"+tKey, day);
+      row.classList.toggle("done", w.d);
+      row.querySelector(".win-check").classList.toggle("done", w.d);
+    };
+    wc.appendChild(row);
+  });
+  v.appendChild(wc);
+
+  // --- Identity ---
+  const idc = document.createElement("div");
+  idc.className = "card";
+  const featured = dayOfYear(now) % IDENTITIES.length;
+  let idHTML = '<p class="card-title">Today I Am Becoming&hellip;</p>';
+  IDENTITIES.forEach((s,i)=>{
+    idHTML += '<div class="identity-line'+(i===featured?" today-id":"")+'"><span class="id-check">✓</span>'+esc(s)+(i===featured?' <span class="pill" style="margin-left:auto">today&rsquo;s focus</span>':'')+'</div>';
+  });
+  idc.innerHTML = idHTML;
+  v.appendChild(idc);
+
+  // --- Faithful Five ---
+  const fh = document.createElement("div");
+  fh.className = "section-head";
+  fh.innerHTML = '<p class="section-title">The Faithful Five</p>'+
+    '<p class="section-sub">Your definition of a successful day. If these five happened, the day was a win — no matter what else did or didn&rsquo;t.</p>';
+  v.appendChild(fh);
+  const fl = document.createElement("div");
+  fl.className = "list";
+  v.appendChild(fl);
+  renderFiveInto(fl, dayName);
+
+  // --- One Meaningful Thing ---
+  const otSlot = document.createElement("div");
+  v.appendChild(otSlot);
+  renderOneThingInto(otSlot, dayName, renderToday);
+
+  // --- Low energy / adaptive ---
+  const le = document.createElement("div");
+  le.className = "card";
+  le.innerHTML = '<div class="toggle-row"><div class="toggle-text"><b>Low energy today?</b><br><span style="color:var(--ink-soft);font-size:12.5px">Optional anchors are released — protect recovery instead. No guilt.</span></div>'+
+    '<label class="switch"><input type="checkbox" id="lowToggle"'+(day.low?" checked":"")+'><span class="track"></span><span class="knob"></span></label></div>';
+  v.appendChild(le);
+  le.querySelector("#lowToggle").onchange = async e=>{ day.low=e.target.checked; await saveJSON("day:"+tKey, day); };
+
+  // --- Smart suggestion (not on Sunday) ---
+  if(!isSun){
+    const kinds = ["remove","delegate","improve","celebrate"];
+    const kind = kinds[dayOfYear(now) % kinds.length];
+    const sg = document.createElement("div");
+    sg.className = "card";
+    sg.innerHTML = '<div class="suggest"><div class="suggest-icon">✦</div><div>'+
+      '<p class="suggest-kind">One thing to '+kind+'</p>'+
+      '<p class="suggest-text">'+SUGGESTIONS[kind]+'</p></div></div>';
+    v.appendChild(sg);
+  }
+
+  // --- Evening reflection ---
+  const rc = document.createElement("div");
+  rc.className = "card collap";
+  rc.innerHTML = '<p class="card-title collap-head"><span>Evening Reflection <span class="arrow">›</span></span><span class="pill">before sleep</span></p>'+
+    '<div class="collap-body">'+
+    '<label class="fld">What went well?</label><textarea data-k="well">'+esc(day.refl.well)+'</textarea>'+
+    '<label class="fld">What challenged me?</label><textarea data-k="hard">'+esc(day.refl.hard)+'</textarea>'+
+    '<label class="fld">What am I thankful for?</label><textarea data-k="thanks">'+esc(day.refl.thanks)+'</textarea>'+
+    '<label class="fld">What should I improve tomorrow?</label><textarea data-k="improve">'+esc(day.refl.improve)+'</textarea>'+
+    '</div>';
+  rc.querySelector(".collap-head").onclick = ()=> rc.classList.toggle("open");
+  rc.querySelectorAll("textarea").forEach(t=>{
+    t.onchange = async ()=>{ day.refl[t.dataset.k]=t.value; await saveJSON("day:"+tKey, day); };
+  });
+  v.appendChild(rc);
+
+  // --- Encouragement ---
+  const en = document.createElement("p");
+  en.className = "encourage";
+  en.textContent = "\u201C"+ENCOURAGE[dayOfYear(now) % ENCOURAGE.length]+"\u201D";
+  v.appendChild(en);
+}
+
+/* =====================================================================
+   VIEW: WEEK — preserved 1.0 schedule + weekly review
+   ===================================================================== */
+let activeDay = todayDayName();
+
+async function renderWeek(){
+  const v = document.getElementById("view-week");
+  v.innerHTML = "";
+  const week = await getWeek();
+
+  // mission (shared with Today)
+  const mc = document.createElement("div");
+  mc.className = "card";
+  mc.innerHTML = '<p class="card-title">This Week&rsquo;s Mission</p>'+
+    '<input type="text" placeholder="One mission this week" value="'+esc(week.mission)+'">';
+  mc.querySelector("input").onchange = async e=>{ week.mission=e.target.value; await saveJSON("week:"+weekKey(), week); };
+  v.appendChild(mc);
+
+  // day tabs
+  const tabs = document.createElement("div");
+  tabs.className = "tabs";
+  tabs.id = "tabs";
+  v.appendChild(tabs);
+
+  const daynote = document.createElement("p");
+  daynote.className = "daynote"; daynote.id = "daynote";
+  v.appendChild(daynote);
+
+  const fh = document.createElement("div");
+  fh.className = "section-head";
+  fh.innerHTML = '<p class="section-title" id="fiveHead">The Faithful Five</p>'+
+    '<p class="section-sub">If these five happened, the day was a win.</p>';
+  v.appendChild(fh);
+  const fiveList = document.createElement("div");
+  fiveList.className = "list"; fiveList.id = "wkFive";
+  v.appendChild(fiveList);
+
+  const otSlot = document.createElement("div");
+  otSlot.id = "wkOneThing";
+  v.appendChild(otSlot);
+
+  const ah = document.createElement("div");
+  ah.className = "section-head";
+  ah.innerHTML = '<p class="section-title">Anchors</p>'+
+    '<p class="section-sub">The skeleton of the day. Items marked optional are truly optional — skipping them when depleted is stewardship, not failure.</p>';
+  v.appendChild(ah);
+  const anchorList = document.createElement("div");
+  anchorList.className = "list"; anchorList.id = "wkAnchors";
+  v.appendChild(anchorList);
+
+  const footer = document.createElement("div");
+  footer.className = "footer";
+  footer.innerHTML = '<span style="font-size:12px;color:var(--ink-soft)" id="weekSummary"></span>'+
+    '<button class="reset-btn" id="resetBtn">Reset this day</button>';
+  v.appendChild(footer);
+
+  const legend = document.createElement("div");
+  legend.className = "legend";
+  legend.innerHTML = ["work","fitness","faith","family","learning","business","errands","leisure","rest"]
+    .map(c=>'<span><span class="dot" style="background:var(--'+c+')"></span>'+c.charAt(0).toUpperCase()+c.slice(1)+'</span>').join("");
+  v.appendChild(legend);
+
+  // weekly review
+  const isSun = todayDayName()==="Sun";
+  const rv = document.createElement("div");
+  rv.className = "card collap"+(isSun?" open":"");
+  const R = week.review;
+  const fldR = (label,k)=> '<label class="fld">'+label+'</label><textarea data-k="'+k+'">'+esc(R[k])+'</textarea>';
+  rv.innerHTML = '<p class="card-title collap-head"><span>Weekly Review <span class="arrow">›</span></span><span class="pill">'+(isSun?"it&rsquo;s Sunday — review week":"every Sunday")+'</span></p>'+
+    '<div class="collap-body">'+
+    fldR("Wins this week","wins")+ fldR("Lessons learned","lessons")+ fldR("Prayer requests","prayer")+
+    fldR("Business review","business")+ fldR("Financial review","finance")+ fldR("Sleep review","sleep")+
+    fldR("Health review","health")+ fldR("Family review","family")+ fldR("Next week&rsquo;s priorities","next")+
+    '</div>';
+  rv.querySelector(".collap-head").onclick = ()=> rv.classList.toggle("open");
+  rv.querySelectorAll("textarea").forEach(t=>{
+    t.onchange = async ()=>{ week.review[t.dataset.k]=t.value; await saveJSON("week:"+weekKey(), week); };
+  });
+  v.appendChild(rv);
+
+  renderWeekTabs();
+  renderWeekDay();
+}
+
+function renderWeekTabs(){
+  const tabsEl = document.getElementById("tabs");
+  if(!tabsEl) return;
+  tabsEl.innerHTML = "";
+  const today = todayDayName();
+  DAY_ORDER.forEach(d=>{
+    const btn = document.createElement("div");
+    btn.className = "tab"+(d===activeDay?" active":"")+(d===today?" is-today":"");
+    btn.textContent = d;
+    btn.onclick = ()=>{ activeDay=d; renderWeekTabs(); renderWeekDay(); };
+    tabsEl.appendChild(btn);
+  });
+}
+
+async function renderWeekDay(){
+  const dObj = dateForDay(activeDay);
+  const dKey = dateKey(dObj);
+  const noteEl = document.getElementById("daynote");
+  if(!noteEl) return;
+  noteEl.textContent = NOTES[activeDay];
+  document.getElementById("fiveHead").innerHTML = "The Faithful Five — "+DAY_LABEL[activeDay]+
+    (dKey===dateKey(new Date()) ? ' &middot; <span style="color:var(--gold)">Today</span>' : '');
+
+  renderFiveInto(document.getElementById("wkFive"), activeDay, renderWeekDay);
+  renderOneThingInto(document.getElementById("wkOneThing"), activeDay, renderWeekDay);
+
+  // anchors (with adaptive release when today is low-energy)
+  const blocks = SCHEDULE[activeDay];
+  const anchorState = await loadJSON("anchors:"+dKey, new Array(blocks.length).fill(false));
+  const isToday = dKey===dateKey(new Date());
+  const day = isToday ? await getDay(dKey) : null;
+  const low = !!(day && day.low);
+  const listEl = document.getElementById("wkAnchors");
+  listEl.innerHTML = "";
+  if(low){
+    const n = document.createElement("div");
+    n.className = "card soft"; n.style.margin = "0 0 4px";
+    n.innerHTML = '<p class="card-sub" style="margin:0"><b style="color:var(--navy)">Low-energy day.</b> Optional anchors below are released. Sleep and the Faithful Five are the whole plan today.</p>';
+    listEl.appendChild(n);
+  }
+  blocks.forEach((b,i)=>{
+    const [time,title,cat,optional] = b;
+    const done = !!anchorState[i];
+    const row = document.createElement("div");
+    row.className = "item anchor"+(done?" done":"")+((low&&optional)?" released":"");
+    row.innerHTML = '<div class="check">'+checkSVG()+'</div><div class="item-body">'+
+      '<div class="item-top"><span class="dot" style="background:var(--'+cat+')"></span>'+
+      '<span class="item-time">'+time+'</span>'+(optional?'<span class="pill">'+(low?"released":"Optional")+'</span>':'')+'</div>'+
+      '<div class="item-title">'+esc(title)+'</div></div>';
+    row.onclick = async ()=>{
+      anchorState[i]=!anchorState[i];
+      await saveJSON("anchors:"+dKey, anchorState);
+      renderWeekDay();
+    };
+    listEl.appendChild(row);
+  });
+
+  // week summary
+  let doneTotal = 0;
+  for(const d of DAY_ORDER){
+    const st = await loadJSON("five:"+dateKey(dateForDay(d)), new Array(5).fill(false));
+    doneTotal += st.filter(Boolean).length;
+  }
+  const ws = document.getElementById("weekSummary");
+  if(ws) ws.textContent = "Faithful Five this week: "+doneTotal+"/35";
+
+  const rb = document.getElementById("resetBtn");
+  if(rb) rb.onclick = async ()=>{
+    await saveJSON("five:"+dKey, new Array(5).fill(false));
+    await saveJSON("anchors:"+dKey, new Array(SCHEDULE[activeDay].length).fill(false));
+    await saveJSON("onething:"+dKey, {choice:null,done:false});
+    await syncFiveLog(dKey, 0);
+    updateHero();
+    renderWeekDay();
+  };
+}
+
+/* =====================================================================
+   VIEW: BUSINESS — Reign or Shine Prints
+   ===================================================================== */
+async function renderBusiness(){
+  const v = document.getElementById("view-business");
+  v.innerHTML = "";
+  const biz = await getBiz();
+  const week = await getWeek();
+  const isSun = todayDayName()==="Sun";
+
+  if(isSun){
+    const sb = document.createElement("div");
+    sb.className = "card soft";
+    sb.innerHTML = '<p class="card-sub" style="margin:0"><b style="color:var(--navy)">The business rests today too.</b> Nothing here needs you on the Lord&rsquo;s Day. It will all still be here tomorrow.</p>';
+    v.appendChild(sb);
+  }
+
+  // Growth engine — one action per week
+  const weeksSinceEpoch = Math.floor(mondayOf(new Date()).getTime() / 604800000);
+  const action = GROWTH_ACTIONS[weeksSinceEpoch % GROWTH_ACTIONS.length];
+  const ge = document.createElement("div");
+  ge.className = "card navy";
+  ge.innerHTML = '<p class="card-title">Growth Engine — This Week&rsquo;s One Action</p>'+
+    '<p class="card-sub" style="font-size:14px;font-family:var(--serif);font-style:italic;color:var(--cream)">'+action+'</p>'+
+    '<button class="btn'+(week.growthDone?" is-done":"")+'" id="geBtn">'+(week.growthDone?"Done this week ✓":"Mark done")+'</button>';
+  v.appendChild(ge);
+  ge.querySelector("#geBtn").onclick = async ()=>{
+    week.growthDone = !week.growthDone;
+    await saveJSON("week:"+weekKey(), week);
+    renderBusiness();
+  };
+
+  // Business goal of the week
+  const bg = document.createElement("div");
+  bg.className = "card";
+  bg.innerHTML = '<p class="card-title">Business Goal of the Week</p>'+
+    '<input type="text" placeholder="e.g. Close 3 shirt orders" value="'+esc(biz.goal)+'">';
+  bg.querySelector("input").onchange = async e=>{ biz.goal=e.target.value; await saveJSON("biz", biz); };
+  v.appendChild(bg);
+
+  // Pipeline counters
+  const pc = document.createElement("div");
+  pc.className = "card";
+  pc.innerHTML = '<p class="card-title">Pipeline This Month</p><p class="card-sub">Tap to update as things move. Small numbers still count.</p><div class="counter-grid" id="counters"></div>'+
+    '<label class="fld">Revenue this month (₱)</label><input type="number" id="revInput" inputmode="numeric" placeholder="0" value="'+esc(biz.revenue)+'">';
+  v.appendChild(pc);
+  const counters = [["leads","Leads"],["quotes","Open quotes"],["followups","Follow-ups due"],["orders","Orders"]];
+  const cg = pc.querySelector("#counters");
+  counters.forEach(([k,label])=>{
+    const c = document.createElement("div");
+    c.className = "counter";
+    c.innerHTML = '<div class="counter-label">'+label+'</div><div class="counter-row">'+
+      '<button class="step-btn" data-d="-1" aria-label="decrease">−</button>'+
+      '<span class="counter-val">'+(biz[k]||0)+'</span>'+
+      '<button class="step-btn" data-d="1" aria-label="increase">+</button></div>';
+    c.querySelectorAll(".step-btn").forEach(b=>{
+      b.onclick = async ()=>{
+        biz[k] = Math.max(0,(biz[k]||0)+parseInt(b.dataset.d,10));
+        c.querySelector(".counter-val").textContent = biz[k];
+        await saveJSON("biz", biz);
+      };
+    });
+    cg.appendChild(c);
+  });
+  pc.querySelector("#revInput").onchange = async e=>{ biz.revenue=e.target.value; await saveJSON("biz", biz); };
+
+  // Wins + ideas
+  const addList = (title,sub,key,placeholder)=>{
+    const c = document.createElement("div");
+    c.className = "card";
+    let lis = biz[key].map((t,i)=>'<li><span class="li-text">'+esc(t)+'</span><button class="li-x" data-i="'+i+'" aria-label="remove">×</button></li>').join("");
+    c.innerHTML = '<p class="card-title">'+title+'</p><p class="card-sub">'+sub+'</p>'+
+      '<ul class="mini-list">'+(lis||'')+'</ul>'+
+      '<div class="add-row"><input type="text" placeholder="'+placeholder+'"><button class="btn navy small">Add</button></div>';
+    const input = c.querySelector(".add-row input");
+    const add = async ()=>{
+      if(!input.value.trim()) return;
+      biz[key].push(input.value.trim());
+      await saveJSON("biz", biz);
+      renderBusiness();
+    };
+    c.querySelector(".add-row .btn").onclick = add;
+    input.onkeydown = e=>{ if(e.key==="Enter") add(); };
+    c.querySelectorAll(".li-x").forEach(b=>{
+      b.onclick = async ()=>{ biz[key].splice(parseInt(b.dataset.i,10),1); await saveJSON("biz", biz); renderBusiness(); };
+    });
+    v.appendChild(c);
+  };
+  addList("Business Wins","Answered prayers of the business kind. Write them down — you&rsquo;ll forget otherwise.","wins","e.g. Repeat order from the church");
+  addList("Business Ideas","Park ideas here so they stop occupying your head at 2 AM.","ideas","e.g. Bundle pricing for teams");
+
+  const en = document.createElement("p");
+  en.className = "encourage";
+  en.textContent = "\u201CReign or Shine grows one faithful week at a time.\u201D";
+  v.appendChild(en);
+}
+
+/* =====================================================================
+   VIEW: MONEY — financial dashboard
+   ===================================================================== */
+async function renderMoney(){
+  const v = document.getElementById("view-money");
+  v.innerHTML = "";
+  const m = await getMoney();
+
+  const fields = [
+    ["income","VA income / month"],["bizIncome","Business income / month"],
+    ["savings","Saved this month"],["efund","Emergency fund total"],
+    ["house","House payments / month"],["subs","Subscriptions / month"],
+    ["spending","Total spending / month"]
+  ];
+  const fc = document.createElement("div");
+  fc.className = "card";
+  let html = '<p class="card-title">This Month (₱)</p><p class="card-sub">Rough numbers are fine — awareness beats precision.</p><div class="grid2">';
+  fields.forEach(([k,label])=>{
+    html += '<div><label class="fld">'+label+'</label><input type="number" inputmode="numeric" data-k="'+k+'" placeholder="0" value="'+esc(m[k])+'"></div>';
+  });
+  html += '</div>';
+  fc.innerHTML = html;
+  v.appendChild(fc);
+
+  // savings rate
+  const rate = document.createElement("div");
+  rate.className = "card";
+  const renderRate = ()=>{
+    const inc = (Number(m.income)||0)+(Number(m.bizIncome)||0);
+    const sav = Number(m.savings)||0;
+    const pct = inc>0 ? Math.max(0,Math.min(100,Math.round(sav/inc*100))) : 0;
+    rate.innerHTML = '<p class="card-title">Savings Rate</p>'+
+      '<div class="rate-wrap"><div class="rate-top"><span>'+peso(sav)+' saved of '+peso(inc)+' income</span><b>'+pct+'%</b></div>'+
+      '<div class="rate-track"><div class="rate-fill" style="width:'+pct+'%"></div></div></div>'+
+      '<p class="card-sub" style="margin:10px 0 0">'+(pct>=20?"Excellent stewardship — above the 20% mark.":pct>0?"Every peso saved is a seed. Keep going.":"Enter income and savings above to see your rate.")+'</p>';
+  };
+  renderRate();
+  v.appendChild(rate);
+
+  fc.querySelectorAll("input").forEach(inp=>{
+    inp.onchange = async ()=>{ m[inp.dataset.k]=inp.value; await saveJSON("money", m); renderRate(); };
+  });
+
+  const gc = document.createElement("div");
+  gc.className = "card";
+  gc.innerHTML = '<p class="card-title">Financial Goal</p>'+
+    '<input type="text" placeholder="e.g. ₱50,000 emergency fund by December" value="'+esc(m.goal)+'">';
+  gc.querySelector("input").onchange = async e=>{ m.goal=e.target.value; await saveJSON("money", m); };
+  v.appendChild(gc);
+
+  const en = document.createElement("p");
+  en.className = "encourage";
+  en.textContent = "\u201CThe plans of the diligent lead surely to abundance.\u201D — Proverbs 21:5";
+  v.appendChild(en);
+}
+
+/* =====================================================================
+   VIEW: LIFE — quarter, monthly goals, scripture, health
+   ===================================================================== */
+async function renderLife(){
+  const v = document.getElementById("view-life");
+  v.innerHTML = "";
+  const now = new Date();
+  const tKey = dateKey(now);
+  const [q, goals, sc, day] = await Promise.all([getQuarter(), getGoals(), getScripture(), getDay(tKey)]);
+
+  // Quarter focus
+  const qc = document.createElement("div");
+  qc.className = "card navy";
+  qc.innerHTML = '<p class="card-title">Q'+quarterOf(now)+' '+now.getFullYear()+' — One Focus</p>'+
+    '<p class="card-sub">One theme for these three months. Everything important gets a season.</p>'+
+    '<input type="text" placeholder="e.g. Business growth" value="'+esc(q.focus)+'" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25);color:var(--cream)">';
+  qc.querySelector("input").onchange = async e=>{ q.focus=e.target.value; await saveJSON("quarter:"+quarterKey(now), q); };
+  v.appendChild(qc);
+
+  // Monthly goals
+  const gc = document.createElement("div");
+  gc.className = "card";
+  gc.innerHTML = '<p class="card-title">'+now.toLocaleDateString("en-PH",{month:"long"})+' Goals</p>'+
+    '<p class="card-sub">One goal per area, moved forward little by little. Slide to update progress.</p>';
+  GOAL_CATS.forEach(cat=>{
+    const g = goals[cat];
+    const row = document.createElement("div");
+    row.className = "goal-row";
+    row.innerHTML = '<div class="goal-top"><span class="goal-cat"><span class="dot" style="background:'+GOAL_COLORS[cat]+'"></span>'+cat+'</span>'+
+      '<input type="text" placeholder="Goal for '+cat.toLowerCase()+'" value="'+esc(g.t)+'"></div>'+
+      '<div class="goal-bar-row"><div class="goal-track"><div class="goal-fill" style="width:'+(g.p||0)+'%"></div></div>'+
+      '<input type="range" min="0" max="100" step="10" value="'+(g.p||0)+'" aria-label="'+cat+' progress">'+
+      '<span class="goal-pct">'+(g.p||0)+'%</span></div>';
+    row.querySelector('input[type=text]').onchange = async e=>{ g.t=e.target.value; await saveJSON("goals:"+monthKey(now), goals); };
+    const range = row.querySelector('input[type=range]');
+    range.oninput = ()=>{
+      row.querySelector(".goal-fill").style.width = range.value+"%";
+      row.querySelector(".goal-pct").textContent = range.value+"%";
+    };
+    range.onchange = async ()=>{ g.p=Number(range.value); await saveJSON("goals:"+monthKey(now), goals); };
+    gc.appendChild(row);
+  });
+  v.appendChild(gc);
+
+  // Scripture
+  const scc = document.createElement("div");
+  scc.className = "card";
+  scc.innerHTML = '<p class="card-title">Scripture Plan</p>'+
+    '<div class="grid2">'+
+    '<div><label class="fld">Current book</label><input type="text" data-k="book" placeholder="e.g. Romans" value="'+esc(sc.book)+'"></div>'+
+    '<div><label class="fld">Current chapter</label><input type="number" data-k="chapter" inputmode="numeric" placeholder="1" value="'+esc(sc.chapter)+'"></div>'+
+    '</div>'+
+    '<label class="fld">Books completed (of 66)</label><input type="number" data-k="booksDone" inputmode="numeric" placeholder="0" value="'+esc(sc.booksDone)+'">'+
+    '<label class="fld">Memory verse this week</label><textarea data-k="memory" placeholder="Write it out — writing helps it stick">'+esc(sc.memory)+'</textarea>';
+  scc.querySelectorAll("input,textarea").forEach(inp=>{
+    inp.onchange = async ()=>{ sc[inp.dataset.k]=inp.value; await saveJSON("scripture", sc); };
+  });
+  v.appendChild(scc);
+
+  // Prayer list
+  const pc = document.createElement("div");
+  pc.className = "card";
+  let plis = sc.prayers.map((p,i)=>
+    '<li class="'+(p.a?"answered":"")+'"><span class="li-text">'+esc(p.t)+'</span>'+
+    '<button class="tag-btn'+(p.a?" on":"")+'" data-i="'+i+'">'+(p.a?"answered":"praying")+'</button>'+
+    '<button class="li-x" data-i="'+i+'" aria-label="remove">×</button></li>').join("");
+  const answeredCount = sc.prayers.filter(p=>p.a).length;
+  pc.innerHTML = '<p class="card-title">Prayer List'+(answeredCount?' <span class="pill" style="color:var(--green);border-color:var(--green)">'+answeredCount+' answered</span>':'')+'</p>'+
+    '<p class="card-sub">Tap &ldquo;praying&rdquo; when God answers — and keep the answered ones as a record of His faithfulness.</p>'+
+    '<ul class="mini-list">'+plis+'</ul>'+
+    '<div class="add-row"><input type="text" placeholder="Add a prayer request"><button class="btn navy small">Add</button></div>';
+  const pinput = pc.querySelector(".add-row input");
+  const padd = async ()=>{
+    if(!pinput.value.trim()) return;
+    sc.prayers.push({t:pinput.value.trim(), a:false});
+    await saveJSON("scripture", sc); renderLife();
+  };
+  pc.querySelector(".add-row .btn").onclick = padd;
+  pinput.onkeydown = e=>{ if(e.key==="Enter") padd(); };
+  pc.querySelectorAll(".tag-btn").forEach(b=>{
+    b.onclick = async ()=>{ const i=parseInt(b.dataset.i,10); sc.prayers[i].a=!sc.prayers[i].a; await saveJSON("scripture", sc); renderLife(); };
+  });
+  pc.querySelectorAll(".li-x").forEach(b=>{
+    b.onclick = async ()=>{ sc.prayers.splice(parseInt(b.dataset.i,10),1); await saveJSON("scripture", sc); renderLife(); };
+  });
+  v.appendChild(pc);
+
+  // Health — today's log
+  const h = day.health;
+  const hc = document.createElement("div");
+  hc.className = "card";
+  const moodChips = ["Low","OK","Good"].map(m=>'<div class="chip lightmode'+(h.mood===m?" selected":"")+'" data-mood="'+m+'">'+m+'</div>').join("");
+  const energyChips = ["Low","OK","High"].map(m=>'<div class="chip lightmode'+(h.energy===m?" selected":"")+'" data-energy="'+m+'">'+m+'</div>').join("");
+  hc.innerHTML = '<p class="card-title">Health — Today</p>'+
+    '<div class="grid2">'+
+    '<div><label class="fld">Weight (kg)</label><input type="number" data-k="weight" inputmode="decimal" placeholder="0" value="'+esc(h.weight)+'"></div>'+
+    '<div><label class="fld">Sleep (hours)</label><input type="number" data-k="sleep" inputmode="decimal" placeholder="0" value="'+esc(h.sleep)+'"></div>'+
+    '<div><label class="fld">Water (glasses)</label><input type="number" data-k="water" inputmode="numeric" placeholder="0" value="'+esc(h.water)+'"></div>'+
+    '<div><label class="fld">Gym / treadmill</label><div class="toggle-row" style="padding-top:6px"><span class="toggle-text" style="font-size:13px;color:var(--ink-soft)">'+(h.gym?"Moved today ✓":"Not yet")+'</span><label class="switch"><input type="checkbox" data-k="gym"'+(h.gym?" checked":"")+'><span class="track"></span><span class="knob"></span></label></div></div>'+
+    '</div>'+
+    '<label class="fld">Mood</label><div class="chips" id="moodChips">'+moodChips+'</div>'+
+    '<label class="fld">Energy</label><div class="chips" id="energyChips">'+energyChips+'</div>'+
+    '<div class="stat-line" id="healthStats"></div>';
+  hc.querySelectorAll('input[type=number]').forEach(inp=>{
+    inp.onchange = async ()=>{ h[inp.dataset.k]=inp.value; await saveJSON("day:"+tKey, day); };
+  });
+  hc.querySelector('input[data-k=gym]').onchange = async e=>{ h.gym=e.target.checked; await saveJSON("day:"+tKey, day); renderLife(); };
+  hc.querySelectorAll("#moodChips .chip").forEach(c=>{
+    c.onclick = async ()=>{ h.mood = h.mood===c.dataset.mood ? "" : c.dataset.mood; await saveJSON("day:"+tKey, day); renderLife(); };
+  });
+  hc.querySelectorAll("#energyChips .chip").forEach(c=>{
+    c.onclick = async ()=>{ h.energy = h.energy===c.dataset.energy ? "" : c.dataset.energy; await saveJSON("day:"+tKey, day); renderLife(); };
+  });
+  v.appendChild(hc);
+
+  // week health mini-summary
+  (async ()=>{
+    let gym=0, sleepSum=0, sleepN=0;
+    for(const d of DAY_ORDER){
+      const dk = dateKey(dateForDay(d));
+      if(dk > tKey) continue;
+      const rec = await getDay(dk);
+      if(rec.health.gym) gym++;
+      const s = Number(rec.health.sleep);
+      if(s>0){ sleepSum+=s; sleepN++; }
+    }
+    const stats = hc.querySelector("#healthStats");
+    stats.innerHTML = '<span class="stat-chip">This week: <b>'+gym+'×</b> moved</span>'+
+      (sleepN? '<span class="stat-chip">avg sleep <b>'+(sleepSum/sleepN).toFixed(1)+'h</b></span>' : '');
+  })();
+
+  const en = document.createElement("p");
+  en.className = "encourage";
+  en.textContent = "\u201CYour body is a temple — steward it gently, not perfectly.\u201D";
+  v.appendChild(en);
+}
+
+/* =====================================================================
+   NAVIGATION + INIT
+   ===================================================================== */
+const RENDERERS = {today:renderToday, week:renderWeek, business:renderBusiness, money:renderMoney, life:renderLife};
+let currentView = "today";
+
+function switchView(name){
+  currentView = name;
+  document.querySelectorAll(".view").forEach(el=> el.classList.toggle("active", el.id==="view-"+name));
+  document.querySelectorAll(".nav-btn").forEach(b=> b.classList.toggle("active", b.dataset.view===name));
+  RENDERERS[name]();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".nav-btn").forEach(b=> b.onclick = ()=> switchView(b.dataset.view));
+
+updateHero();
+switchView("today");
+</script>
+</body>
+</html>
